@@ -1,3 +1,7 @@
+## v0.4.0 - 2026-12-21
+
+**Full Changelog**: https://github.com/voxslopuli/teamdynamix-ts/compare/v0.3.2...v0.4.0
+
 ## v0.3.2 - 2026-11-20
 
 - fix: runtime schema validation no longer throws per call when a route's published schema cannot compile — the live API publishes `FeedItemType` with duplicate alias values ("Ticket Task"/"Maintenance Activity" both 25), which made Ajv reject the feed-route response schema and killed every `get_ticket_feed` call under fail-closed validation (#22 symptom 1). Uncompilable schemas are now skipped with a one-time stderr warning

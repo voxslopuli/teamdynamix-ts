@@ -11,7 +11,7 @@ npm install @voxslopuli/teamdynamix-ts
 ```
 
 ```ts
-import { createTeamDynamixClient, loginWithPassword } from 'teamdynamix-ts';
+import { createTeamDynamixClient, loginWithPassword } from '@voxslopuli/teamdynamix-ts';
 
 const { client } = await createTeamDynamixClient({
   tenant: 'mytenant',
@@ -25,21 +25,27 @@ const { client } = await createTeamDynamixClient({
 const accounts = await client.referenceData.accounts();
 ```
 
+The client exposes **every route of the live deployment OpenAPI spec** (reads **and**
+writes — 574 routes), bucketed into stable domains with generated method names. Domain
+result methods return the bare API payload; transport/API errors throw as
+`TeamDynamixClientError`. Runtime schema validation is fail-closed by default and can be
+set to `fail-open` for doc-drift tolerance.
+
 ## Full documentation
 
-**[teamdynamix-ts.self.agency](https://teamdynamix-ts.self.agency)** — quick start, SDK domain reference, mutation signatures, error handling, and API spec.
+**[teamdynamix-ts.voxslopuli.org](https://teamdynamix-ts.voxslopuli.org)** — quick start, SDK domain reference, mutation signatures, error handling, and API spec.
 
-| Page                                                                            | Contents                                                              |
-| ------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| [Quick Start](https://teamdynamix-ts.self.agency/guide/quick-start)             | Install, auth (password + service account), first queries, pagination |
-| [Client Config](https://teamdynamix-ts.self.agency/guide/client-config)         | Timeout, retry policy, validation modes, sandbox                      |
-| [SDK Domains](https://teamdynamix-ts.self.agency/guide/sdk-domains)             | All 150+ read methods across 10 domains                               |
-| [SDK Mutations](https://teamdynamix-ts.self.agency/guide/sdk-mutations)         | Create, update, delete with safety gates                              |
-| [Helper Functions](https://teamdynamix-ts.self.agency/guide/helper-functions)   | projection, preview, bulk insert, report runner                       |
-| [Custom Attributes](https://teamdynamix-ts.self.agency/guide/custom-attributes) | Reading and writing custom fields                                     |
-| [Error Handling](https://teamdynamix-ts.self.agency/guide/error-handling)       | Error codes, HTTP errors, auth errors, validation errors              |
-| [API Reference](https://teamdynamix-ts.self.agency/api)                         | Interactive OpenAPI spec                                              |
-| [Developer Guide](https://teamdynamix-ts.self.agency/developer)                 | Build, test, release, project structure                               |
+| Page                                                                               | Contents                                                              |
+| ---------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| [Quick Start](https://teamdynamix-ts.self.agency/guide/quick-start)                | Install, auth (password + service account), first queries, pagination |
+| [Client Config](https://teamdynamix-ts.self.agency/guide/client-config)            | Timeout, retry policy, validation modes, sandbox                      |
+| [SDK Domains](https://teamdynamix-ts.voxslopuli.org/guide/sdk-domains)             | All generated methods across 11 domains (reads and writes)            |
+| [SDK Mutations](https://teamdynamix-ts.voxslopuli.org/guide/sdk-mutations)         | Create, update, delete with safety gates                              |
+| [Helper Functions](https://teamdynamix-ts.voxslopuli.org/guide/helper-functions)   | projection, preview, bulk insert, report runner                       |
+| [Custom Attributes](https://teamdynamix-ts.voxslopuli.org/guide/custom-attributes) | Reading and writing custom fields                                     |
+| [Error Handling](https://teamdynamix-ts.voxslopuli.org/guide/error-handling)       | Error codes, HTTP errors, auth errors, validation errors              |
+| [API Reference](https://teamdynamix-ts.voxslopuli.org/api)                         | Interactive OpenAPI spec                                              |
+| [Developer Guide](https://teamdynamix-ts.voxslopuli.org/developer)                 | Build, test, release, project structure, spec regeneration            |
 
 ## Development
 

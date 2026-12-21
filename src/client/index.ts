@@ -14,10 +14,12 @@ export {
 export { createTeamDynamixSdk } from './sdk/index.js';
 export type { RetryPolicy, RuntimeValidationMode, TeamDynamixClientConfig } from './types.js';
 export type {
+  AttachmentApi,
   BulkResult,
   ReportPage,
   SdkDomainName,
   SdkRequestOptions,
+  SdkResponseParseAs,
   SdkRouteDefinition,
   TeamDynamixSdk,
 } from './sdk/index.js';

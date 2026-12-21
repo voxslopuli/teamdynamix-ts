@@ -299,3 +299,25 @@ const statuses = await client.referenceData.appIdTicketsStatuses({
 // Custom attribute definitions
 const definitions = await client.referenceData.attributesCustom()
 ```
+
+## `client.attachments` (curated)
+
+Binary-safe attachment helpers layered on the generated attachment routes.
+
+| Method | Description |
+|---|---|
+| `listTicketAttachments({ appId, ticketId })` | Returns the ticket's `Attachments` metadata array |
+| `getAttachment({ attachmentId })` | Returns attachment metadata |
+| `getAttachmentContent({ attachmentId })` | Returns raw file bytes as an `ArrayBuffer` |
+| `getAttachmentContentBase64({ attachmentId })` | Returns base64-encoded file contents |
+
+```ts
+const attachments = await client.attachments.listTicketAttachments({
+  appId: 1,
+  ticketId: 456,
+})
+
+const content = await client.attachments.getAttachmentContentBase64({
+  attachmentId: '3f2504e0-4f89-11d3-9a0c-0305e82c3301',
+})
+```

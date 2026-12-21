@@ -17,6 +17,9 @@ const toRequestOptions = (options: SdkRequestOptions | undefined): Record<string
   if (options.headers !== undefined) {
     requestOptions.headers = options.headers;
   }
+  if (options.parseAs !== undefined) {
+    requestOptions.parseAs = options.parseAs;
+  }
   return requestOptions;
 };
 

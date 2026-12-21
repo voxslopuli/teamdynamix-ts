@@ -24,10 +24,13 @@ export interface SdkRouteDefinition {
   destructive: boolean;
 }
 
+export type SdkResponseParseAs = 'json' | 'text' | 'blob' | 'arrayBuffer' | 'stream';
+
 export interface SdkRequestOptions {
   params?: Record<string, unknown>;
   body?: unknown;
   headers?: Record<string, string>;
+  parseAs?: SdkResponseParseAs;
 }
 
 export type SdkReadMethod = (...args: unknown[]) => Promise<unknown>;
@@ -193,6 +196,13 @@ export interface CustomAttributesRegistry {
   getAssetCustomAttributes(input: { appId: string | number }): Promise<unknown>;
 }
 
+export interface AttachmentApi {
+  listTicketAttachments(input: { appId: string | number; ticketId: string | number }): Promise<unknown[]>;
+  getAttachment(input: { attachmentId: string }): Promise<unknown>;
+  getAttachmentContent(input: { attachmentId: string }): Promise<ArrayBuffer>;
+  getAttachmentContentBase64(input: { attachmentId: string }): Promise<string>;
+}
+
 export interface TeamDynamixSdk {
   readonly discovery: TeamDynamixSdkReadDomains['discovery'];
   readonly tickets: TeamDynamixSdkReadDomains['tickets'] & TicketMutations;
@@ -207,4 +217,5 @@ export interface TeamDynamixSdk {
   readonly referenceData: TeamDynamixSdkReadDomains['referenceData'];
   readonly helpers: SdkHelpers;
   readonly registry: CustomAttributesRegistry;
+  readonly attachments: AttachmentApi;
 }

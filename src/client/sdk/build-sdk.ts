@@ -8,6 +8,7 @@ import {
   createAssetCustomAttributes,
   createCustomAttributesRegistry,
 } from './custom-attributes.js';
+import { createAttachmentsApi } from './attachments.js';
 import type {
   AssetMutations,
   CmdbMutations,
@@ -1119,5 +1120,6 @@ export const createTeamDynamixSdk = (client: TeamDynamixFetchClient): TeamDynami
     time: timeDomain as TeamDynamixSdk['time'],
     helpers: createHelpers(client),
     registry: createCustomAttributesRegistry(client),
+    attachments: createAttachmentsApi(client),
   };
 };
